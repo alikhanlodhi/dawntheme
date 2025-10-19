@@ -1,0 +1,60 @@
+/* USP strip styles for product page */
+.usp-strip {
+  margin-top: 12px;
+}
+
+.usp-strip__shipping {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.usp-strip__left,
+.usp-strip__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.usp-strip__right .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.usp-strip__label {
+  opacity: 0.85;
+}
+
+.usp-strip__date {
+  font-weight: 700;
+}
+
+.usp-strip__payments {
+  margin-top: 10px;
+}
+
+.usp-strip__payments .list-payment {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.usp-strip__payments .list-payment__item .icon {
+  height: 24px;
+}
+
+.usp-strip__bullets {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.usp-strip__sep {
+  display: inline-block;
+  margin: 0 6px;
+}

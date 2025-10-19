@@ -541,6 +541,8 @@
                   <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
                 {%- endif -%}
               </product-recommendations>
+            {%- when 'usp_strip' -%}
+              {% render 'product-usp-strip', block: block %}
             {%- when 'icon-with-text' -%}
               {% render 'icon-with-text',
                 block: block
@@ -2010,6 +2012,25 @@
           "label": "t:sections.main-product.blocks.icon_with_text.settings.heading_3.label",
           "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
         }
+      ]
+    }
+    ,
+    {
+      "type": "usp_strip",
+      "name": "USP strip",
+      "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_shipping_bar", "default": true, "label": "Show shipping bar" },
+        { "type": "text", "id": "shipping_label", "default": "Ships by:", "label": "Shipping label (left)" },
+        { "type": "text", "id": "shipping_date", "default": "Oct 20", "label": "Shipping date text" },
+        { "type": "text", "id": "free_shipping_text", "default": "FREE Shipping", "label": "Right-side shipping text" },
+        { "type": "color", "id": "bar_background", "default": "#e8f2e8", "label": "Bar background color" },
+        { "type": "color", "id": "bar_text", "default": "#111111", "label": "Bar text color" },
+        { "type": "checkbox", "id": "show_payment_icons", "default": true, "label": "Show payment icons" },
+        { "type": "checkbox", "id": "show_bullets", "default": true, "label": "Show features row" },
+        { "type": "inline_richtext", "id": "bullet_1", "default": "Safe", "label": "Feature 1" },
+        { "type": "inline_richtext", "id": "bullet_2", "default": "Painless", "label": "Feature 2" },
+        { "type": "inline_richtext", "id": "bullet_3", "default": "Gentle for sensitive skin", "label": "Feature 3" }
       ]
     }
   ],

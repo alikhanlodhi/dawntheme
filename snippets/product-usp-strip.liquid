@@ -1,0 +1,71 @@
+{%- comment -%}
+  Product USP strip block with shipping ETA, payment icons, and feature bullets
+{%- endcomment -%}
+{{ 'component-usp-strip.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign bg_color = block.settings.bar_background
+  assign text_color = block.settings.bar_text
+  assign show_shipping = block.settings.show_shipping_bar
+  assign shipping_label = block.settings.shipping_label
+  assign shipping_date = block.settings.shipping_date
+  assign free_shipping_text = block.settings.free_shipping_text
+  assign show_payments = block.settings.show_payment_icons
+  assign show_bullets = block.settings.show_bullets
+  assign bullet_1 = block.settings.bullet_1
+  assign bullet_2 = block.settings.bullet_2
+  assign bullet_3 = block.settings.bullet_3
+-%}
+
+<div class="usp-strip" {{ block.shopify_attributes }}>
+  {%- if show_shipping -%}
+    <div class="usp-strip__shipping" style="background: {{ bg_color }}; color: {{ text_color }};">
+      <span class="usp-strip__left">
+        <svg width="10" height="10" aria-hidden="true">
+          <circle cx="5" cy="5" r="5" fill="rgba(62,214,96,0.3)"/>
+          <circle cx="5" cy="5" r="3.5" stroke="#fff" stroke-width="1" fill="rgb(62,214,96)"/>
+        </svg>
+        <span class="usp-strip__label">{{ shipping_label }}</span>
+        <strong class="usp-strip__date">{{ shipping_date }}</strong>
+      </span>
+      {%- if free_shipping_text != blank -%}
+        <span class="usp-strip__right">
+          {% render 'icon-accordion', icon: 'truck' %}
+          <span>{{ free_shipping_text }}</span>
+        </span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if show_payments -%}
+    <div class="usp-strip__payments">
+      <ul class="list list-payment" role="list">
+        {%- for type in shop.enabled_payment_types -%}
+          <li class="list-payment__item">
+            {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+
+  {%- if show_bullets and (bullet_1 != blank or bullet_2 != blank or bullet_3 != blank) -%}
+    <p class="usp-strip__bullets">
+      {%- if bullet_1 != blank -%}
+        <span>{{ bullet_1 }}</span>
+      {%- endif -%}
+      {%- if bullet_1 != blank and bullet_2 != blank -%}
+        <span class="usp-strip__sep">&bull;</span>
+      {%- endif -%}
+      {%- if bullet_2 != blank -%}
+        <span>{{ bullet_2 }}</span>
+      {%- endif -%}
+      {%- if (bullet_1 != blank or bullet_2 != blank) and bullet_3 != blank -%}
+        <span class="usp-strip__sep">&bull;</span>
+      {%- endif -%}
+      {%- if bullet_3 != blank -%}
+        <span>{{ bullet_3 }}</span>
+      {%- endif -%}
+    </p>
+  {%- endif -%}
+</div>
